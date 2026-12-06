@@ -1,0 +1,16 @@
+{
+  "name": "dev.fastsnowy.color-grade",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc --noEmit && node esbuild.config.mjs production",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "marin": "npm:marin-plugin-sdk@^0.2.0",
+    "typescript": "^5.8.0"
+  }
+}

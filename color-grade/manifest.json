@@ -1,0 +1,12 @@
+{
+  "id": "dev.fastsnowy.color-grade",
+  "name": "色調補正",
+  "version": "0.1.0",
+  "minAppVersion": "0.1.0",
+  "description": "キャプチャ画像の明るさ・コントラスト・彩度・色温度・ガンマを調整します。",
+  "author": "fastsnowy",
+  "license": "MIT",
+  "main": "main.js",
+  "settingsSchema": "settings.schema.json",
+  "permissions": {}
+}

@@ -1,0 +1,70 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "brightness": {
+      "type": "integer",
+      "title": "明るさ",
+      "description": "負で暗く、正で明るくします。",
+      "minimum": -100,
+      "maximum": 100,
+      "default": 0
+    },
+    "contrast": {
+      "type": "integer",
+      "title": "コントラスト",
+      "description": "負で淡く、正でメリハリを強くします。",
+      "minimum": -100,
+      "maximum": 100,
+      "default": 0
+    },
+    "saturation": {
+      "type": "integer",
+      "title": "彩度",
+      "description": "負で色を抑え、正で鮮やかにします。-100 で白黒になります。",
+      "minimum": -100,
+      "maximum": 100,
+      "default": 0
+    },
+    "gamma": {
+      "type": "integer",
+      "title": "ガンマ",
+      "description": "中間調の明るさです。100 が標準、大きくすると明るく、小さくすると暗くなります。",
+      "minimum": 50,
+      "maximum": 200,
+      "default": 100
+    },
+    "temperature": {
+      "type": "integer",
+      "title": "色温度",
+      "description": "正で暖色（赤寄り）、負で寒色（青寄り）にします。",
+      "minimum": -100,
+      "maximum": 100,
+      "default": 0
+    },
+    "tint": {
+      "type": "integer",
+      "title": "色かぶり",
+      "description": "正でマゼンタ寄り、負で緑寄りにします。",
+      "minimum": -100,
+      "maximum": 100,
+      "default": 0
+    },
+    "shadows": {
+      "type": "integer",
+      "title": "シャドウ",
+      "description": "暗部を持ち上げる（正）か沈める（負）かします。",
+      "minimum": -100,
+      "maximum": 100,
+      "default": 0
+    },
+    "highlights": {
+      "type": "integer",
+      "title": "ハイライト",
+      "description": "明部を持ち上げる（正）か抑える（負）かします。",
+      "minimum": -100,
+      "maximum": 100,
+      "default": 0
+    }
+  }
+}
