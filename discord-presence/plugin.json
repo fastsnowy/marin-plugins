@@ -12,7 +12,7 @@
       "type": "string",
       "label": "Discord アプリケーション ID",
       "description": "通常は変更不要です。自分で作った Discord アプリケーションの名前で表示したいときに入力します。",
-      "default": ""
+      "default": "1582769677619171380"
     }
   ]
 }
