@@ -1,0 +1,34 @@
+{
+  "id": "dev.fastsnowy.nico-jikkyo",
+  "name": "ニコニコ実況",
+  "version": "0.1.0",
+  "api": 2,
+  "description": "視聴中の番組のニコニコ実況コメントを映像の上に流します。ライブは NX-Jikkyo から、録画は過去ログ API から取得します。",
+  "overlays": [{ "id": "comments", "title": "ニコニコ実況", "entry": "Overlay.tsx" }],
+  "panels": [{ "id": "controls", "title": "ニコニコ実況", "entry": "Panel.tsx" }],
+  "capabilities": {
+    "network": { "hosts": ["nx-jikkyo.tsukumijima.net", "jikkyo.tsukumijima.net"] }
+  },
+  "settings": [
+    { "key": "visible", "type": "boolean", "label": "コメントを表示する", "default": true },
+    {
+      "key": "channel",
+      "type": "string",
+      "label": "実況チャンネル",
+      "description": "jk1 のように指定します。空のときは視聴中のチャンネルから自動で選びます。",
+      "default": ""
+    },
+    { "key": "duration", "type": "number", "label": "表示時間 (秒)", "default": 5, "min": 2, "max": 15 },
+    { "key": "lines", "type": "integer", "label": "画面の行数", "default": 12, "min": 6, "max": 30 },
+    { "key": "opacity", "type": "integer", "label": "不透明度 (%)", "default": 100, "min": 10, "max": 100 },
+    {
+      "key": "offset",
+      "type": "number",
+      "label": "表示タイミング (秒)",
+      "description": "正の値で遅らせ、負の値で早めます。",
+      "default": 0,
+      "min": -30,
+      "max": 30
+    }
+  ]
+}
