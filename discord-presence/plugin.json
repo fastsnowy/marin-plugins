@@ -1,0 +1,18 @@
+{
+  "id": "dev.fastsnowy.discord-presence",
+  "name": "Discord ステータス",
+  "version": "0.1.0",
+  "api": 2,
+  "description": "ライブで視聴中の番組名・チャンネル・経過時間を、自分の Discord アカウントのステータスに表示します。",
+  "main": "main.ts",
+  "capabilities": { "ipc": ["discord-ipc-*"] },
+  "settings": [
+    {
+      "key": "client_id",
+      "type": "string",
+      "label": "Discord アプリケーション ID",
+      "description": "通常は変更不要です。自分で作った Discord アプリケーションの名前で表示したいときに入力します。",
+      "default": ""
+    }
+  ]
+}
