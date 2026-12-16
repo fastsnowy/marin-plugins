@@ -1,0 +1,17 @@
+{
+  "name": "marin-plugins",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "lint": "biome check .",
+    "test": "node --test \"*/src/*.test.ts\"",
+    "build": "marin-plugin build . dist",
+    "dev": "marin-plugin dev"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "marin-plugin-sdk": "0.5.0",
+    "typescript": "~5.9.3"
+  }
+}
