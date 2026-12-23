@@ -9,26 +9,26 @@ importers:
   .:
     devDependencies:
       marin-plugin-sdk:
-        specifier: ^0.5.0
-        version: 0.5.0
+        specifier: ^0.6.0
+        version: 0.6.0
       typescript:
         specifier: ^7.1.2
         version: 7.1.2
 
 packages:
 
-  '@fastsnowy/marin-plugin-darwin-arm64@0.5.0':
-    resolution: {integrity: sha512-35RFRZbrmjCJ/enM5a8/JgEs3iCH0MbnFb6z4VFz/EyT7cGGoxJmvb0x3As4InHCDqXVKXQHT5t5sAm3zAr59g==}
+  '@fastsnowy/marin-plugin-darwin-arm64@0.6.0':
+    resolution: {integrity: sha512-evWWx0alVbwCo+VPz1fGt4VtVWhQxliYkel7czeNnlNcPuq9tpJVWOaw0nh7G0PPde5NFLKdrI8FHZk3UVuuFQ==}
     cpu: [arm64]
     os: [darwin]
 
-  '@fastsnowy/marin-plugin-linux-x64@0.5.0':
-    resolution: {integrity: sha512-E0/NHmBnHT1n/SusxsIwvErT9OIB+R323BhfA4R+W8kEwlnwrNJt3dehgOyfoYQKia07kZ5mL0aXQiylF+yC3w==}
+  '@fastsnowy/marin-plugin-linux-x64@0.6.0':
+    resolution: {integrity: sha512-wLhVLTdOI023ELqmhZOC987V0vDcKU+3tVRaHlzoQ9nLHXH7Uli8mKrlrLuA4ZbamNhU1a8DtaXqFwxQFNYQgw==}
     cpu: [x64]
     os: [linux]
 
-  '@fastsnowy/marin-plugin-win32-x64@0.5.0':
-    resolution: {integrity: sha512-GhD7tdXIvdsNZHanMoQ+V1peRPjrfVq6bzb116u1XoeFDYJH31ek90VsF40D0hT3FuOAjxnrVeKFcn5E2TAXbg==}
+  '@fastsnowy/marin-plugin-win32-x64@0.6.0':
+    resolution: {integrity: sha512-754VSHcXaVaTurA3xzynlSfIDZ+bHUKqPTVTjEg02gM4yMjgLGqGGhHFyaJ3xdYVpBjyvuC94cqcjQM35is6XA==}
     cpu: [x64]
     os: [win32]
 
@@ -158,8 +158,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  marin-plugin-sdk@0.5.0:
-    resolution: {integrity: sha512-KBI7Itgv1gOJPeBJVIzBf/teZOoAnq63ZkmwHD96mTpNCLDzJGkHwqQADpTWF6wWM9MMwlhoaRwkXodNea44iA==}
+  marin-plugin-sdk@0.6.0:
+    resolution: {integrity: sha512-sYd834Ug2G7L5MPbA2qu+3o+1Yg5iYNs/xwC5oM7iS16nTpG5HSQetnCgpziR4R/gg9DJJBKDoyZVv+tO3cybg==}
     engines: {node: '>=22.0.0'}
     hasBin: true
 
@@ -170,13 +170,13 @@ packages:
 
 snapshots:
 
-  '@fastsnowy/marin-plugin-darwin-arm64@0.5.0':
+  '@fastsnowy/marin-plugin-darwin-arm64@0.6.0':
     optional: true
 
-  '@fastsnowy/marin-plugin-linux-x64@0.5.0':
+  '@fastsnowy/marin-plugin-linux-x64@0.6.0':
     optional: true
 
-  '@fastsnowy/marin-plugin-win32-x64@0.5.0':
+  '@fastsnowy/marin-plugin-win32-x64@0.6.0':
     optional: true
 
   '@typescript/typescript-aix-ppc64@7.1.2':
@@ -242,11 +242,11 @@ snapshots:
   '@typescript/typescript-win32-x64@7.1.2':
     optional: true
 
-  marin-plugin-sdk@0.5.0:
+  marin-plugin-sdk@0.6.0:
     optionalDependencies:
-      '@fastsnowy/marin-plugin-darwin-arm64': 0.5.0
-      '@fastsnowy/marin-plugin-linux-x64': 0.5.0
-      '@fastsnowy/marin-plugin-win32-x64': 0.5.0
+      '@fastsnowy/marin-plugin-darwin-arm64': 0.6.0
+      '@fastsnowy/marin-plugin-linux-x64': 0.6.0
+      '@fastsnowy/marin-plugin-win32-x64': 0.6.0
 
   typescript@7.1.2:
     optionalDependencies:

@@ -4,7 +4,7 @@ import { Storage } from "nsh";
 import { Marin } from "@marin/host";
 import { decodeLgd, encodeLgd, type LogoData } from "./lgd";
 import { collectFullFrameStrips, type FrameStrip } from "./png";
-import type { ChannelContext, SavedLogoEntry } from "./settings";
+import { readSettings, type ChannelContext, type SavedLogoEntry } from "./settings";
 
 const CATALOG_STORAGE_KEY = "delogo.catalog.v1";
 
@@ -30,7 +30,9 @@ function joinPath(base: string, ...parts: string[]): string {
   return out;
 }
 
-function getLogosDir(): string {
+export function getLogosDir(): string {
+  const chosen = readSettings(Marin.settings()).logo_dir.trim();
+  if (chosen) return chosen;
   const dir = process.dataDir;
   if (!dir) {
     throw new Error("プラグインのデータ保存ディレクトリが利用できません。");
@@ -202,4 +204,11 @@ export async function sampleFullFrame(
     (reg, opts) => Marin.sampleFrames(reg, opts),
     timeoutMs,
   );
+}
+
+/** 保存先フォルダを作成してから Finder / エクスプローラーで開く。 */
+export async function revealLogosDir(): Promise<void> {
+  const dir = getLogosDir();
+  await mkdir(dir, { recursive: true });
+  Marin.revealPath(dir);
 }
