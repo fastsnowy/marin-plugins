@@ -1,0 +1,16 @@
+{
+  "name": "marin-plugins",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "build": "marin-plugin build . dist --release",
+    "dev": "marin-plugin dev .",
+    "test": "node --no-warnings --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "marin-plugin-sdk": "^0.5.0",
+    "typescript": "^7.1.2"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "extends": "marin-plugin-sdk/tsconfig.base.json",
+  "include": ["plugins/**/*.ts", "plugins/**/*.tsx", "packages/**/*.ts", "packages/**/*.tsx"],
+  "exclude": ["node_modules", "dist"]
+}

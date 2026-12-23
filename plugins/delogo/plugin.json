@@ -1,0 +1,110 @@
+{
+  "id": "dev.fastsnowy.delogo",
+  "name": "ロゴ抽出・除去",
+  "version": "0.1.0",
+  "api": 2,
+  "description": "再生映像から透過ロゴ（.lgd）を抽出し、キャプチャ画面に適用してロゴを除去します。",
+  "main": "main.ts",
+  "panels": [
+    {
+      "id": "capture",
+      "title": "ロゴ除去",
+      "entry": "CapturePanel.tsx",
+      "place": "capture"
+    },
+    {
+      "id": "player",
+      "title": "ロゴ抽出・除去",
+      "entry": "PlayerPanel.tsx",
+      "place": "player"
+    }
+  ],
+  "windows": [
+    {
+      "id": "extract",
+      "title": "透過ロゴ抽出",
+      "entry": "ExtractWindow.tsx",
+      "width": 520,
+      "height": 700
+    }
+  ],
+  "capabilities": {
+    "files": {
+      "read": ["${dataDir}"],
+      "write": ["${dataDir}"]
+    }
+  },
+  "settings": [
+    {
+      "key": "enabled",
+      "type": "boolean",
+      "label": "ロゴ除去を有効にする",
+      "default": true
+    },
+    {
+      "key": "scope",
+      "type": "select",
+      "label": "適用対象",
+      "description": "ロゴ除去フィルタを適用する対象を選択します。",
+      "default": "capture",
+      "options": [
+        { "value": "capture", "label": "キャプチャのみ" },
+        { "value": "all", "label": "キャプチャと再生映像" },
+        { "value": "playback", "label": "再生映像のみ" }
+      ]
+    },
+    {
+      "key": "auto_match",
+      "type": "boolean",
+      "label": "チャンネルから自動選択",
+      "description": "番組のサービスIDまたは放送局名に一致する抽出済みロゴを自動選択します。",
+      "default": true
+    },
+    {
+      "key": "active_logo",
+      "type": "string",
+      "label": "手動選択ロゴID",
+      "description": "パネルで選択した抽出済みロゴの識別子です。",
+      "default": ""
+    },
+    {
+      "key": "external_lgd",
+      "type": "file",
+      "label": "外部ロゴファイル (.lgd / .lgd2)",
+      "description": "既存の AviUtl ロゴデータファイルを使用する場合に指定します。",
+      "extensions": ["lgd", "lgd2"]
+    },
+    {
+      "key": "logo_index",
+      "type": "integer",
+      "label": "外部ファイルのロゴ番号",
+      "min": 0,
+      "max": 64,
+      "default": 0
+    },
+    {
+      "key": "strength",
+      "type": "integer",
+      "label": "除去強度 (%)",
+      "min": 0,
+      "max": 100,
+      "default": 100
+    },
+    {
+      "key": "offset_x",
+      "type": "integer",
+      "label": "X位置補正 (px)",
+      "min": -512,
+      "max": 512,
+      "default": 0
+    },
+    {
+      "key": "offset_y",
+      "type": "integer",
+      "label": "Y位置補正 (px)",
+      "min": -512,
+      "max": 512,
+      "default": 0
+    }
+  ]
+}
