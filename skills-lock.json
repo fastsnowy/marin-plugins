@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "marin-plugin-dev": {
+      "commit": "e99300b7a2b676dfe72f113e9d285956d18d7c14",
+      "computedHash": "90b38f997b22d6f4343c501ed4700347d1b818cbcaaef653643ced1d7e460efd",
+      "skillPath": "sdk/skills/marin-plugin-dev/SKILL.md",
+      "source": "fastsnowy/marin",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
