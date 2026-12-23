@@ -12,6 +12,7 @@ export interface DelogoPluginSettings {
   strength: number;
   offset_x: number;
   offset_y: number;
+  logo_dir: string;
 }
 
 export const DEFAULT_SETTINGS: DelogoPluginSettings = {
@@ -24,6 +25,7 @@ export const DEFAULT_SETTINGS: DelogoPluginSettings = {
   strength: 100,
   offset_x: 0,
   offset_y: 0,
+  logo_dir: "",
 };
 
 export interface SavedLogoEntry {
@@ -75,6 +77,7 @@ export function readSettings(raw?: SettingValues | null): DelogoPluginSettings {
     strength: clampInt(raw.strength, DEFAULT_SETTINGS.strength, 0, 100),
     offset_x: clampInt(raw.offset_x, DEFAULT_SETTINGS.offset_x, -512, 512),
     offset_y: clampInt(raw.offset_y, DEFAULT_SETTINGS.offset_y, -512, 512),
+    logo_dir: typeof raw.logo_dir === "string" ? raw.logo_dir : DEFAULT_SETTINGS.logo_dir,
   };
 }
 

@@ -15,9 +15,11 @@ import {
 } from "./src/settings";
 import {
   deleteSavedLogo,
+  getLogosDir,
   isCatalogUpdatedMessage,
   loadCatalog,
   readSavedLogoData,
+  revealLogosDir,
 } from "./src/store";
 
 Marin.attach(host.params.marin as string);
@@ -104,6 +106,14 @@ function selectManualLogo(id: string) {
     active_logo: id,
   });
   void syncPreviewForResolved();
+}
+
+async function handleRevealLogosDir() {
+  try {
+    await revealLogosDir();
+  } catch (e: unknown) {
+    Marin.notify(`保存先フォルダを開けませんでした: ${e instanceof Error ? e.message : String(e)}`, "error");
+  }
 }
 
 async function handleDeleteLogo(id: string) {
@@ -322,6 +332,28 @@ function CapturePanel() {
         <View class="flex-row items-center justify-between">
           <Text class="text-sm font-semibold text-foreground">保存済みロゴデータ</Text>
           <Text class="text-xs text-muted-foreground">{() => `${catalog().length} 件`}</Text>
+        </View>
+
+        <View class="gap-1">
+          <Text class="text-xs text-muted-foreground">
+            {`保存先: ${getLogosDir()}`}
+          </Text>
+          <View class="flex-row gap-1.5">
+            <View
+              role="button"
+              onPress={() => void handleRevealLogosDir()}
+              class="flex-1 rounded bg-muted py-1.5 items-center"
+            >
+              <Text class="text-xs text-foreground">フォルダを開く</Text>
+            </View>
+            <View
+              role="button"
+              onPress={() => Marin.run({ type: "openSettings", page: "plugins" })}
+              class="flex-1 rounded bg-muted py-1.5 items-center"
+            >
+              <Text class="text-xs text-foreground">保存先を変更</Text>
+            </View>
+          </View>
         </View>
 
         {() => {

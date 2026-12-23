@@ -3,6 +3,7 @@
   "name": "ロゴ抽出・除去",
   "version": "0.1.0",
   "api": 2,
+  "minMarinVersion": "0.3.0",
   "description": "再生映像から透過ロゴ（.lgd）を抽出し、キャプチャ画面に適用してロゴを除去します。",
   "main": "main.ts",
   "panels": [
@@ -35,6 +36,13 @@
     }
   },
   "settings": [
+    {
+      "key": "logo_dir",
+      "type": "folder",
+      "label": "ロゴの保存先",
+      "description": "抽出したロゴ (.lgd) を保存するフォルダです。",
+      "default": "${dataDir}/logos"
+    },
     {
       "key": "enabled",
       "type": "boolean",
