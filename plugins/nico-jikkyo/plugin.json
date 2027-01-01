@@ -1,9 +1,9 @@
 {
   "id": "dev.fastsnowy.nico-jikkyo",
   "name": "ニコニコ実況",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "api": 2,
-  "minMarinVersion": "0.3.0",
+  "minMarinVersion": "0.4.1",
   "description": "視聴中の番組のニコニコ実況コメントを映像の上に流します。ライブは NX-Jikkyo から、録画は過去ログ API から取得します。",
   "overlays": [{ "id": "comments", "title": "ニコニコ実況", "entry": "Overlay.tsx" }],
   "panels": [{ "id": "controls", "title": "ニコニコ実況", "entry": "Panel.tsx", "place": "player" }],

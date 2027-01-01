@@ -4,7 +4,7 @@
 
 ## インストール
 
-marin の「設定 → プラグイン」に次の文字列を入力して追加する。marin 0.3.0 以上が必要。
+marin の「設定 → プラグイン」に次の文字列を入力して追加する。marin 0.4.1 以上が必要。
 
 ```text
 fastsnowy/marin-plugins/nico-jikkyo
