@@ -1,0 +1,98 @@
+{
+  "id": "dev.fastsnowy.annict",
+  "name": "Annict 視聴記録",
+  "version": "0.1.0",
+  "api": 2,
+  "minMarinVersion": "0.3.0",
+  "description": "放送時間の指定割合を視聴した時点で、確認ポップアップまたは自動で Annict にエピソードの視聴記録を作成します。",
+  "main": "main.ts",
+  "panels": [
+    {
+      "id": "player",
+      "title": "Annict",
+      "entry": "PlayerPanel.tsx",
+      "place": "player"
+    }
+  ],
+  "windows": [
+    {
+      "id": "confirm",
+      "title": "Annict 視聴記録の確認",
+      "entry": "ConfirmWindow.tsx",
+      "width": 420,
+      "height": 440
+    }
+  ],
+  "capabilities": {
+    "network": {
+      "hosts": ["api.annict.com"]
+    }
+  },
+  "settings": [
+    {
+      "key": "enabled",
+      "type": "boolean",
+      "label": "視聴計測と記録を有効にする",
+      "default": true
+    },
+    {
+      "key": "threshold_percent",
+      "type": "integer",
+      "label": "記録しきい値 (%)",
+      "description": "放送時間（または動画長）に対する実際の累積視聴時間がこの割合に達した時点で動作します。",
+      "min": 10,
+      "max": 100,
+      "default": 75
+    },
+    {
+      "key": "record_mode",
+      "type": "select",
+      "label": "しきい値到達時の動作",
+      "description": "指定割合まで視聴した際の記録方法を選択します。",
+      "default": "confirm",
+      "options": [
+        { "value": "confirm", "label": "確認ウインドウをポップアップ表示" },
+        { "value": "panel", "label": "プレイヤー右側パネルを開いて確認" },
+        { "value": "auto", "label": "確認なしで自動記録" },
+        { "value": "manual", "label": "自動発火しない（手動記録のみ）" }
+      ]
+    },
+    {
+      "key": "anime_only",
+      "type": "boolean",
+      "label": "アニメ番組のみ対象にする",
+      "description": "EPGジャンル情報がある場合は「アニメ」を含む番組のみ計測します。ジャンル情報のないローカルファイルはタイトルから照合します。",
+      "default": true
+    },
+    {
+      "key": "playback_targets",
+      "type": "select",
+      "label": "対象の視聴モード",
+      "default": "all",
+      "options": [
+        { "value": "all", "label": "ライブ放送（タイムシフト含む）と録画・ファイル再生" },
+        { "value": "live", "label": "ライブ放送（タイムシフト含む）のみ" },
+        { "value": "recorded", "label": "録画・ローカルファイル再生のみ" }
+      ]
+    },
+    {
+      "key": "skip_recorded",
+      "type": "boolean",
+      "label": "記録済みエピソードはスキップする",
+      "description": "Annict 上ですでに視聴記録があるエピソードは、自動記録・確認表示・手動記録のいずれも行いません。見直した回をもう一度記録する場合は OFF にします。",
+      "default": true
+    },
+    {
+      "key": "update_work_status",
+      "type": "select",
+      "label": "作品ステータスの更新",
+      "description": "エピソード記録時に作品の視聴ステータスを「見てる」へ更新する条件を選択します。",
+      "default": "untracked_or_wanna",
+      "options": [
+        { "value": "untracked_or_wanna", "label": "未設定または「見たい」の場合のみ「見てる」に更新" },
+        { "value": "always_watching", "label": "「見た」以外の場合は「見てる」に更新" },
+        { "value": "none", "label": "作品ステータスは変更しない" }
+      ]
+    }
+  ]
+}

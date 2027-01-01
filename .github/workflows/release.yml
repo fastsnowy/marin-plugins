@@ -18,7 +18,16 @@ jobs:
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
       - run: pnpm run typecheck
-      - run: pnpm marin-plugin build "plugins/${GITHUB_REF_NAME%@*}" dist --release
+      - name: Build plugin
+        run: |
+          plugin="${GITHUB_REF_NAME%@*}"
+          if [ "$plugin" = "annict" ]; then
+            node scripts/sync-annict-env.mjs --require
+          fi
+          pnpm marin-plugin build "plugins/$plugin" dist --release
+        env:
+          ANNICT_CLIENT_ID: ${{ secrets.ANNICT_CLIENT_ID }}
+          ANNICT_CLIENT_SECRET: ${{ secrets.ANNICT_CLIENT_SECRET }}
       - run: gh release create "$GITHUB_REF_NAME" dist/*
         env:
           GH_TOKEN: ${{ github.token }}
