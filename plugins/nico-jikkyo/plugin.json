@@ -1,0 +1,72 @@
+{
+  "id": "dev.fastsnowy.nico-jikkyo",
+  "name": "ニコニコ実況",
+  "version": "0.1.0",
+  "api": 2,
+  "minMarinVersion": "0.3.0",
+  "description": "視聴中の番組のニコニコ実況コメントを映像の上に流します。ライブは NX-Jikkyo から、録画は過去ログ API から取得します。",
+  "overlays": [{ "id": "comments", "title": "ニコニコ実況", "entry": "Overlay.tsx" }],
+  "panels": [{ "id": "controls", "title": "ニコニコ実況", "entry": "Panel.tsx", "place": "player" }],
+  "capabilities": {
+    "network": {
+      "hosts": ["nx-jikkyo.tsukumijima.net", "jikkyo.tsukumijima.net"]
+    }
+  },
+  "settings": [
+    { "key": "visible", "type": "boolean", "label": "コメントを表示する", "default": true },
+    {
+      "key": "fallback_channel",
+      "type": "select",
+      "label": "判定できないときの実況チャンネル",
+      "description": "実況チャンネルは局から自動で選びます。局の情報がないローカルファイルなどでは、ここで選んだチャンネルを使います。",
+      "default": "",
+      "options": [
+        { "value": "", "label": "指定しない" },
+        { "value": "jk1", "label": "NHK総合 (jk1)" },
+        { "value": "jk2", "label": "NHK Eテレ (jk2)" },
+        { "value": "jk4", "label": "日本テレビ (jk4)" },
+        { "value": "jk5", "label": "テレビ朝日 (jk5)" },
+        { "value": "jk6", "label": "TBSテレビ (jk6)" },
+        { "value": "jk7", "label": "テレビ東京 (jk7)" },
+        { "value": "jk8", "label": "フジテレビ (jk8)" },
+        { "value": "jk9", "label": "TOKYO MX (jk9)" },
+        { "value": "jk10", "label": "テレ玉 (jk10)" },
+        { "value": "jk11", "label": "tvk (jk11)" },
+        { "value": "jk12", "label": "チバテレビ (jk12)" },
+        { "value": "jk13", "label": "サンテレビ (jk13)" },
+        { "value": "jk14", "label": "KBS京都 (jk14)" },
+        { "value": "jk101", "label": "NHK BS (jk101)" },
+        { "value": "jk103", "label": "NHK BSプレミアム4K (jk103)" },
+        { "value": "jk141", "label": "BS日テレ (jk141)" },
+        { "value": "jk151", "label": "BS朝日 (jk151)" },
+        { "value": "jk161", "label": "BS-TBS (jk161)" },
+        { "value": "jk171", "label": "BSテレ東 (jk171)" },
+        { "value": "jk181", "label": "BSフジ (jk181)" },
+        { "value": "jk191", "label": "WOWOWプライム (jk191)" },
+        { "value": "jk192", "label": "WOWOWライブ (jk192)" },
+        { "value": "jk193", "label": "WOWOWシネマ (jk193)" },
+        { "value": "jk200", "label": "BS10 (jk200)" },
+        { "value": "jk201", "label": "BS10スターチャンネル (jk201)" },
+        { "value": "jk211", "label": "BS11 (jk211)" },
+        { "value": "jk222", "label": "BS12 (jk222)" },
+        { "value": "jk236", "label": "BSアニマックス (jk236)" },
+        { "value": "jk252", "label": "WOWOWプラス (jk252)" },
+        { "value": "jk260", "label": "J:COM BS (jk260)" },
+        { "value": "jk265", "label": "BSよしもと (jk265)" },
+        { "value": "jk333", "label": "AT-X (jk333)" }
+      ]
+    },
+    { "key": "duration", "type": "number", "label": "表示時間 (秒)", "default": 5, "min": 2, "max": 15 },
+    { "key": "lines", "type": "integer", "label": "画面の行数", "default": 12, "min": 6, "max": 30 },
+    { "key": "opacity", "type": "integer", "label": "不透明度 (%)", "default": 100, "min": 10, "max": 100 },
+    {
+      "key": "offset",
+      "type": "number",
+      "label": "表示タイミング (秒)",
+      "description": "正の値で遅らせ、負の値で早めます。",
+      "default": 0,
+      "min": -30,
+      "max": 30
+    }
+  ]
+}
