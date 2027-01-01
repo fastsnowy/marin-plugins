@@ -30,6 +30,17 @@ Annict 視聴記録のログイン機能を使うには、[OAuth クライアン
 3. `pnpm run typecheck` と `pnpm run build` を実行し、`dist/<name>/` が出力されることを確認する。
 4. ルートの `README.md` の表にプラグインを追加する。
 
+## CI と GitHub Actions の固定
+
+Pull Request と main への push で、`.github/workflows/ci.yml` が型チェック・テスト・ビルドと、`actions.lock` の検証を実行する。
+
+`uses:` にはバージョンタグを書き、コミット SHA は `.github/workflows/actions.lock` で固定する。ワークフローの追加や `uses:` の変更後は、次のコマンドでロックファイルを更新する。
+
+```sh
+gh extension install github/gh-actions-lock
+gh actions-lock
+```
+
 ## リリース
 
 `<name>@v0.1.0` 形式のタグを push すると、`.github/workflows/release.yml` が対象のプラグインをビルドし、GitHub Releases に公開する。公開したプラグインは、marin から `fastsnowy/marin-plugins/<name>` で導入できる。
